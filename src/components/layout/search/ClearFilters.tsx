@@ -1,4 +1,6 @@
 'use client'
+import { Button } from '@/components/ui/button'
+import { X } from 'lucide-react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
 const FILTER_PARAMS = [
@@ -28,11 +30,9 @@ export function ClearFilters() {
   }
 
   return (
-    <button
-      onClick={clear}
-      className="text-xs text-neutral-500 underline underline-offset-4 hover:text-foreground"
-    >
+    <Button variant="outline" onClick={clear}>
+      <X className="h-3.5 w-3.5" />
       Clear filters
-    </button>
+    </Button>
   )
 }

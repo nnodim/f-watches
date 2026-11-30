@@ -67,13 +67,13 @@ export const FeaturedProductsCarousel: React.FC<Props> = ({ children }) => {
         </div> */}
 
         {/* Previous / Next */}
-        <div className="flex justify-between w-full md:w-auto border border-foreground">
+        <div className="flex justify-between w-full md:w-auto md:border md:border-foreground">
           <button
             type="button"
             aria-label="Previous slide"
             disabled={!api?.canScrollPrev()}
             onClick={() => api?.scrollPrev()}
-            className="flex h-16 w-16 items-center justify-center border-r border-foreground transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 md:h-20 md:w-20"
+            className="flex h-16 w-16 items-center justify-center border md:border-r border-foreground transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 md:h-20 md:w-20"
           >
             <ArrowLeft className="size-6 stroke-[1.5]" />
           </button>
@@ -83,7 +83,7 @@ export const FeaturedProductsCarousel: React.FC<Props> = ({ children }) => {
             aria-label="Next slide"
             disabled={!api?.canScrollNext()}
             onClick={() => api?.scrollNext()}
-            className="flex h-16 w-16 items-center justify-center border-l border-foreground  transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 md:h-20 md:w-20"
+            className="flex h-16 w-16 items-center justify-center border md:border-l border-foreground  transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 md:h-20 md:w-20"
           >
             <ArrowRight className="size-6 stroke-[1.5]" />
           </button>
