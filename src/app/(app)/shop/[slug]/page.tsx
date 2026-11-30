@@ -5,11 +5,9 @@ import { Grid } from '@/components/Grid'
 import { Pagination } from '@/components/Pagination'
 import { ProductGridItem } from '@/components/ProductGridItem'
 import { ClearFilters } from '@/components/layout/search/ClearFilters'
-import { BrandFacet, CollectionFacet, ModelFacet } from '@/components/layout/search/DynamicFacets'
-import { StaticFacet } from '@/components/layout/search/FacetSection'
-import { FilterList } from '@/components/layout/search/filter'
-import { Accordion, AccordionItem } from '@/components/ui/accordion'
-import { caseMaterialOptions, caseSizeRanges, movementOptions, sorting } from '@/lib/constants'
+import { FilterAccordion } from '@/components/layout/search/FilterAccordion'
+import { FiltersSheet } from '@/components/layout/search/FilterSheet'
+import { caseSizeRanges } from '@/lib/constants'
 
 export const metadata = {
   description:
@@ -144,38 +142,17 @@ async function page({ searchParams, params }: Props) {
   const resultsText = products.docs.length > 1 ? 'results' : 'result'
 
   return (
-    <div className="container flex flex-col md:flex-row items-start justify-between gap-16 md:gap-10 mt-8">
-      <div className="w-full flex-none flex flex-col gap-4 md:gap-8 basis-1/5">
+    <div className="container flex flex-col md:flex-row items-start justify-between gap-8 md:gap-10 mt-8">
+      <div className="flex md:hidden items-center justify-between gap-4">
+        <FiltersSheet>
+          <FilterAccordion facetBrandIds={facetBrandIds} collectionSlugs={collectionSlugs} />
+          <ClearFilters />
+        </FiltersSheet>
         <ClearFilters />
-
-        <Accordion type="multiple" defaultValue={['brand', 'collection', 'model', 'movement']}>
-          <BrandFacet />
-          <CollectionFacet brandIds={facetBrandIds} />
-          <ModelFacet brandIds={facetBrandIds} collectionSlugs={collectionSlugs} />
-
-          <StaticFacet
-            value="movement"
-            title="Movement"
-            param="movement"
-            options={movementOptions}
-          />
-          <StaticFacet
-            value="material"
-            title="Case material"
-            param="material"
-            options={caseMaterialOptions}
-          />
-          <StaticFacet
-            value="size"
-            title="Case size"
-            param="caseSize"
-            options={caseSizeRanges.map((r) => ({ label: r.label, value: r.label }))}
-          />
-
-          <AccordionItem value="sort">
-            <FilterList list={sorting} title="Sort by" />
-          </AccordionItem>
-        </Accordion>
+      </div>
+      <div className="w-full flex-none hidden md:flex flex-col gap-4 md:gap-8 basis-1/5">
+        <ClearFilters />
+        <FilterAccordion facetBrandIds={facetBrandIds} collectionSlugs={collectionSlugs} />
       </div>
 
       <div className="min-h-screen w-full">

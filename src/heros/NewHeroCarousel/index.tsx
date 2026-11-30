@@ -162,13 +162,15 @@ export const HeroCarousel: React.FC<Page['hero']> = (hero) => {
 
         // ---------- Snap to each slide, only while inside the hero ----------
         // Range ends at the last slide's top, so scrolling on past it is never snapped back.
-        if (SNAP) {
+        const canSnap = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        if (SNAP && canSnap) {
           ScrollTrigger.create({
             trigger: el,
             start: 'top top',
             end: () => '+=' + (n - 1) * panelEls[0].offsetHeight,
             snap: {
               snapTo: 1 / (n - 1),
+              directional: false, // go to the nearest slide, not "next in the direction of travel"
               duration: { min: 0.25, max: 0.7 },
               delay: 0.05,
               ease: 'power2.inOut',
@@ -198,7 +200,7 @@ export const HeroCarousel: React.FC<Page['hero']> = (hero) => {
             data-panel
             // Explicit stacking order so each later slide paints over the pinned one before it.
             style={{ zIndex: i + 1 }}
-            className="relative flex h-svh min-h-140 items-center justify-center overflow-hidden bg-neutral-950"
+            className="relative flex h-lvh min-h-140 items-center justify-center overflow-hidden bg-neutral-950"
           >
             {/* Background */}
             <div data-panel-bg aria-hidden className="absolute inset-0">
@@ -237,7 +239,7 @@ export const HeroCarousel: React.FC<Page['hero']> = (hero) => {
                 <>
                   <div
                     data-hero-text
-                    className="mx-auto max-w-3xl [&_h1]:md:text-5xl [&_h1]:text-3xl [&_h1]:font-light [&_h1]:leading-[1.05] [&_h1]:tracking-t  wsight [&_h1]:text-white [&_p]:text-white/85"
+                    className="mx-auto max-w-3xl [&_h1]:md:text-5xl [&_h1]:text-3xl [&_h1]:font-light [&_h1]:leading-[1.05] [&_h1]:tracking-tight [&_h1]:text-white [&_p]:text-white/85"
                   >
                     {richText && (
                       <RichText data={richText} enableGutter={false} enableProse={false} />
