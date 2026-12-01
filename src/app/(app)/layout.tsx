@@ -1,21 +1,19 @@
 import type { ReactNode } from 'react'
 
-import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { CursorRing } from '@/components/motion/CursorRing'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { FooterReveal } from '@/components/reveal-footer'
 import { Providers } from '@/providers'
+import { MotionProvider } from '@/providers/Motion'
 import { InitTheme } from '@/providers/Theme/InitTheme'
-import localFont from 'next/font/local'
+import { Analytics } from '@vercel/analytics/next'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import { Instrument_Sans, Montserrat, EB_Garamond, Roboto } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import { EB_Garamond, Instrument_Sans, Montserrat, Roboto } from 'next/font/google'
+import localFont from 'next/font/local'
 import { headers } from 'next/headers'
-import { MotionProvider } from '@/providers/Motion'
-import { FooterReveal } from '@/components/reveal-footer'
+import './globals.css'
 
 /* const { SITE_NAME, TWITTER_CREATOR, TWITTER_SITE } = process.env
 const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
@@ -96,7 +94,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Providers>
           <LivePreviewListener />
           <Header />
-          <CursorRing />
+          {/* <CursorRing /> */}
           <FooterReveal footer={<Footer />}>
             <main className="font-instrument-sans">
               <MotionProvider>{children}</MotionProvider>
