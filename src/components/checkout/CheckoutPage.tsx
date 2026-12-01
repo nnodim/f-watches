@@ -66,10 +66,7 @@ export const CheckoutPage: React.FC = () => {
   })
   const shippingFee = shippingFeeResult.amount
   const grandTotal =
-    (cart?.total || 0) + (typeof shippingFee === 'number' ? shippingFee : 0)
-
-    console.log(grandTotal);
-    
+    (cart?.total || 0) + (typeof shippingFee === 'number' ? shippingFee : 0)    
   const canPay = canGoToPayment && typeof shippingFee === 'number'
 
   const applyDiscount = useCallback(async () => {
@@ -477,7 +474,7 @@ export const CheckoutPage: React.FC = () => {
         </div>
 
         {!cartIsEmpty && (
-          <div className="basis-full lg:basis-1/3 lg:pl-8 p-8 border-none bg-primary/5 flex flex-col gap-8 rounded-lg">
+          <div className="basis-full lg:basis-1/3 lg:pl-8 p-4 md:p-8 border-none bg-primary/5 flex flex-col md:gap-8 gap-4">
             <h2 className="text-3xl font-medium">Your cart</h2>
             {(cart as Cart)?.items?.map((item, index) => {
               if (typeof item.product === 'object' && item.product) {
@@ -524,16 +521,16 @@ export const CheckoutPage: React.FC = () => {
 
                 return (
                   <div className="flex items-start gap-4" key={index}>
-                    <div className="flex items-stretch justify-stretch h-20 w-20 p-2 rounded-lg border">
+                    <div className="flex items-stretch justify-stretch h-20 w-20 p-2 border">
                       <div className="relative w-full h-full">
                         {image && typeof image !== 'string' && (
-                          <Media className="" fill imgClassName="rounded-lg" resource={image} />
+                          <Media className="" fill imgClassName="object-cover" resource={image} />
                         )}
                       </div>
                     </div>
                     <div className="flex grow justify-between items-center">
                       <div className="flex flex-col gap-1">
-                        <p className="font-medium text-lg">{title}</p>
+                        <p className="font-medium text-sm md:text-lg">{title}</p>
                         {variant && typeof variant === 'object' && (
                           <p className="text-sm font-mono text-primary/50 tracking-widest">
                             {variant.options
@@ -549,7 +546,7 @@ export const CheckoutPage: React.FC = () => {
                           {quantity}
                         </div>
                       </div>
-                      {typeof price === 'number' && <Price amount={price} />}
+                      {typeof price === 'number' && <Price className='text-sm md:text-base' amount={price} />}
                     </div>
                   </div>
                 )

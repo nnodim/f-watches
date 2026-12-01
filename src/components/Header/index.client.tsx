@@ -133,12 +133,15 @@ export function HeaderClient({ header, brands }: Props) {
                     <CMSLink
                       {...item.link}
                       size="clear"
-                      className={cn('navLink relative py-6! opacity-70 hover:opacity-100', {
-                        active:
-                          item.link?.url && item.link.url !== '/'
-                            ? pathname.includes(item.link.url)
-                            : false,
-                      })}
+                      className={cn(
+                        'navLink relative py-6! font-mono text-xs uppercase tracking-widest transition-opacity opacity-70 hover:opacity-100',
+                        {
+                          active:
+                            item.link?.url && item.link.url !== '/'
+                              ? pathname.includes(item.link.url)
+                              : false,
+                        },
+                      )}
                       appearance="nav"
                     />
                   </li>
