@@ -156,7 +156,7 @@ export const ProductGridItem: React.FC<Props> = ({ product, onQuickView, onAddTo
       data-active={active}
       onPointerDown={onPointerDown}
       onPointerCancel={onPointerCancel}
-      className="group relative flex h-full flex-col border-r border-b border-foreground bg-background select-none [-webkit-touch-callout:none]"
+      className="group relative flex h-full flex-col border-r border-b border-t border-foreground bg-background select-none [-webkit-touch-callout:none]"
     >
       {/* ---------- image area ---------- */}
       <Link

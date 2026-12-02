@@ -171,7 +171,7 @@ async function page({ searchParams, params }: Props) {
 
         {products?.docs.length > 0 ? (
           <>
-            <Grid className="grid grid-cols-2 gap-0! lg:grid-cols-3 border-t border-l border-foreground">
+            <Grid className="grid grid-cols-2 gap-0! lg:grid-cols-3 border-l border-foreground">
               {products.docs.map((product) => (
                 <ProductGridItem key={product.id} product={product} />
               ))}
