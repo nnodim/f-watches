@@ -54,7 +54,7 @@ export const CreateAddressModal: React.FC<Props> = ({
       <DialogTrigger asChild disabled={disabled}>
         <Button variant={'outline'}>{buttonText}</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-h-[85vh] overflow-y-auto bg-background">
         <DialogHeader>
           <DialogTitle>{modalTitle}</DialogTitle>
           <DialogDescription>This address will be connected to your account.</DialogDescription>
