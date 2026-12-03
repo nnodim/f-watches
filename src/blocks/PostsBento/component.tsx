@@ -1,10 +1,12 @@
-import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import React from 'react'
 
-import type { PostsBentoBlock as PostsBentoBlockProps, Post } from '@/payload-types'
+import { Reveal } from '@/components/motion/Reveal'
+import type { Post, PostsBentoBlock as PostsBentoBlockProps } from '@/payload-types'
+import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
 import { BentoGrid, type BentoPost } from './client'
-import { MaskText } from '@/components/motion/MaskText'
 
 export const PostsBentoBlock: React.FC<PostsBentoBlockProps> = async ({
   heading,
@@ -59,12 +61,27 @@ export const PostsBentoBlock: React.FC<PostsBentoBlockProps> = async ({
   return (
     <section className="md:py-16">
       {heading && (
-        <MaskText
-          as="h2"
-          className="mb-14 text-center text-4xl font-light tracking-tight md:text-5xl"
-        >
-          {heading}
-        </MaskText>
+        <div className="px-4">
+          <div className="flex items-end justify-between gap-6 pb-6 md:pb-8">
+            <Reveal>
+              <h2 className="max-w-2xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
+                {heading}
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.15} className="shrink-0">
+              <Link
+                href="/posts"
+                className="group inline-flex items-center gap-2 pb-1 text-xs uppercase tracking-widest transition-colors hover:text-neutral-500 md:text-sm"
+              >
+                <span className="border-b border-transparent transition-colors group-hover:border-current">
+                  View all
+                </span>
+                <ArrowUpRight className="size-4 stroke-[1.5] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
       )}
       <BentoGrid posts={posts} />
     </section>

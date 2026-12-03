@@ -129,7 +129,7 @@ export function MegaPanel({ item, brands, onNavigate }: Props) {
           )}
         </div>
 
-        {hasFeatured && (
+        {/* {hasFeatured && (
           <Link data-mega-item href={featured?.linkUrl || '#'} className="group block">
             {featuredImage && (
               <div className="relative aspect-4/5 overflow-hidden bg-muted">
@@ -148,7 +148,7 @@ export function MegaPanel({ item, brands, onNavigate }: Props) {
               </p>
             )}
           </Link>
-        )}
+        )} */}
       </div>
     </div>
   )
