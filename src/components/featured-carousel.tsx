@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures'
 
 import { Carousel, CarouselContent, type CarouselApi } from '@/components/ui/carousel'
 
@@ -13,6 +14,8 @@ export const FeaturedProductsCarousel: React.FC<Props> = ({ children }) => {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(1)
   const [total, setTotal] = useState(0)
+
+  const plugins = useRef([WheelGesturesPlugin()].filter(Boolean) as any[])
 
   useEffect(() => {
     if (!api) return
@@ -39,6 +42,7 @@ export const FeaturedProductsCarousel: React.FC<Props> = ({ children }) => {
     <div className="w-full">
       <Carousel
         setApi={setApi}
+        plugins={plugins.current}
         opts={{
           align: 'start',
           slidesToScroll: 1,

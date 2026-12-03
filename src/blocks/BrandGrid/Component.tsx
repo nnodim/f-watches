@@ -1,24 +1,41 @@
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import { ClipReveal } from '@/components/motion/ClipReveal'
-import { MaskText } from '@/components/motion/MaskText'
 import { Parallax } from '@/components/motion/Parallax'
 import { Reveal } from '@/components/motion/Reveal'
 import type { BrandGridBlock as Props } from '@/payload-types'
+import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
 import React from 'react'
 
 export const BrandGridBlock: React.FC<Props> = ({ heading, brands }) => {
   if (!brands?.length) return null
 
   return (
-    <section className="container md:py-24">
+    <section className="px-4 sm:px-0 sm:container md:py-24">
       {heading && (
-        <MaskText
-          as="h2"
-          className="mb-14 text-center text-4xl font-light tracking-tight md:text-5xl"
-        >
-          {heading}
-        </MaskText>
+        <div>
+          <div className="flex items-end justify-between gap-6 pb-6 md:pb-8">
+            <Reveal>
+              <h2 className="max-w-2xl text-3xl font-light leading-tight tracking-tight md:text-5xl">
+                {heading}
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.15} className="shrink-0">
+              <Link
+                href="/brands"
+                className="group inline-flex items-center gap-2 pb-1 text-xs uppercase tracking-widest transition-colors hover:text-neutral-500 md:text-sm"
+              >
+                <span className="border-b border-transparent transition-colors group-hover:border-current">
+                  View all
+                </span>
+                <ArrowUpRight
+                 className="size-4 stroke-[1.5] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
       )}
       <div className="grid gap-10 md:grid-cols-2">
         {brands.map((brand, i) => (

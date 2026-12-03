@@ -2,14 +2,13 @@ import type { ArchiveBlock as ArchiveBlockProps, Post, Product } from '@/payload
 
 import { CollectionArchive } from '@/components/CollectionArchive'
 import { FeaturedProductsCarousel } from '@/components/featured-carousel'
-import { Grid } from '@/components/Grid'
 import { Reveal } from '@/components/motion/Reveal'
 import { StaggerGroup } from '@/components/motion/StaggerGroup'
 import { ProductGridItem } from '@/components/ProductGridItem'
 import { RichText } from '@/components/RichText'
-import { Button } from '@/components/ui/button'
 import { CarouselItem } from '@/components/ui/carousel'
 import configPromise from '@payload-config'
+import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { getPayload, Where } from 'payload'
 import React from 'react'
@@ -145,15 +144,21 @@ export const ArchiveBlock: React.FC<ArchiveBlockProps & { id?: string }> = async
         <div className="px-4 mb-10 md:mb-16 flex items-center justify-between">
           <Reveal>
             <RichText
-              className="ms-0 max-w-3xl text-lg md:text-3xl font-light tracking-tight prose-headings:font-light"
+              className="ms-0 max-w-3xl text-balance text-lg md:text-3xl font-light tracking-tight prose-headings:font-light"
               data={introContent}
               enableGutter={false}
             />
           </Reveal>
           {viewMoreLink && (
-            <Reveal delay={0.15}>
-              <Link href={viewMoreLink}>
-                <Button variant="ghost">View more</Button>
+            <Reveal delay={0.15} className="shrink-0">
+              <Link
+                href={viewMoreLink}
+                className="group inline-flex items-center gap-2 pb-1 text-xs uppercase tracking-widest transition-colors hover:text-neutral-500 md:text-sm"
+              >
+                <span className="border-b border-transparent transition-colors group-hover:border-current">
+                  View all
+                </span>
+                <ArrowUpRight className="size-4 stroke-[1.5] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Reveal>
           )}

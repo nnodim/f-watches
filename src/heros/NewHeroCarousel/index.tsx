@@ -295,7 +295,7 @@ export const HeroCarousel: React.FC<Page['hero']> = (hero) => {
             </div>
 
             {/* Bottom bar: first slide's caption, scroll cue, counter */}
-            <div className="container absolute inset-x-0 bottom-0 z-10 items-end justify-between gap-8 pb-8 hidden md:flex">
+            {/* <div className="container absolute inset-x-0 bottom-0 z-10 items-end justify-between gap-8 pb-8 hidden md:flex">
               <div data-hero-meta={isFirst ? '' : undefined} className="max-w-xs text-left">
                 {isFirst && slide?.caption && (
                   <p className="text-xs uppercase tracking-[0.25em] text-white/70">
@@ -309,7 +309,7 @@ export const HeroCarousel: React.FC<Page['hero']> = (hero) => {
               <span className="font-mono text-xs tracking-[0.3em] text-white/70">
                 {pad(i + 1)} / {pad(total)}
               </span>
-            </div>
+            </div> */}
 
             {isFirst && total > 1 && (
               <div
