@@ -24,12 +24,18 @@ import {
 import { revalidatePath } from 'next/cache'
 import { DefaultDocumentIDType, slugField, Where } from 'payload'
 import { syncTaxonomy } from './hooks/syncTaxonomy'
+import { buildSearchKeywords } from './hooks/buildSearchKeywords'
 
 export const ProductsCollection: CollectionOverride = ({ defaultCollection }) => ({
   ...defaultCollection,
   hooks: {
     ...(defaultCollection.hooks || {}),
-    beforeChange: [...(defaultCollection.hooks?.beforeChange || []), syncSaleFlags, syncTaxonomy],
+    beforeChange: [
+      ...(defaultCollection.hooks?.beforeChange || []),
+      syncSaleFlags,
+      buildSearchKeywords,
+      syncTaxonomy,
+    ],
     afterChange: [
       ...(defaultCollection.hooks?.afterChange || []),
       ({ doc, req: { context } }) => {
@@ -370,6 +376,12 @@ export const ProductsCollection: CollectionOverride = ({ defaultCollection }) =>
             : data?.watchCollection
         return col ? { watchCollection: { equals: col } } : true
       },
+    },
+    {
+      name: 'searchKeywords',
+      type: 'text',
+      index: true,
+      admin: { hidden: true },
     },
     slugField(),
   ],

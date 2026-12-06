@@ -5,7 +5,7 @@ import { CMSLink } from '@/components/Link'
 import { gsap, motionOK, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { useAuth } from '@/providers/Auth'
 import { cn } from '@/utilities/cn'
-import { Search, User } from 'lucide-react'
+import { Search, User, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { Suspense, useEffect, useRef, useState } from 'react'
@@ -14,6 +14,7 @@ import { Logo } from '../Logo/Logo'
 import { MegaPanel } from './mega-panel'
 import { MobileMenu } from './MobileMenu'
 import type { MenuBrand } from './types'
+import { SearchPanel } from './search-panel'
 
 type Props = {
   header: Header
@@ -31,22 +32,48 @@ export function HeaderClient({ header, brands }: Props) {
   const closeTimer = useRef<number | undefined>(undefined)
   const openItem = menu.find((i) => i.id === openId && i.type === 'megaMenu')
 
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchOpenRef = useRef(false)
+  useEffect(() => {
+    searchOpenRef.current = searchOpen
+  }, [searchOpen])
+
   const open = (id: string) => {
     window.clearTimeout(closeTimer.current)
+    setSearchOpen(false)
     setOpenId(id)
   }
+
   const scheduleClose = () => {
     window.clearTimeout(closeTimer.current)
     closeTimer.current = window.setTimeout(() => setOpenId(null), 140)
   }
   const cancelClose = () => window.clearTimeout(closeTimer.current)
 
-  useEffect(() => setOpenId(null), [pathname])
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenId(null)
+    setOpenId(null)
+    setSearchOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenId(null)
+        setSearchOpen(false)
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  useEffect(() => {
+    if (!searchOpen) return
+    const onDown = (e: MouseEvent) => {
+      if (!bar.current?.contains(e.target as Node)) setSearchOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [searchOpen])
 
   // Drops in on load, hides when scrolling down, returns on scroll up.
   useGSAP(
@@ -61,7 +88,7 @@ export function HeaderClient({ header, brands }: Props) {
           start: 0,
           end: 'max',
           onUpdate(self) {
-            const wantHidden = self.direction === 1 && self.scroll() > 200
+            const wantHidden = self.direction === 1 && self.scroll() > 200 && !searchOpenRef.current
             if (wantHidden === hidden) return
             hidden = wantHidden
             gsap.to(el, {
@@ -76,7 +103,7 @@ export function HeaderClient({ header, brands }: Props) {
     { scope: bar },
   )
 
-  const solid = !!openItem
+  const solid = !!openItem || searchOpen
 
   return (
     <>
@@ -157,13 +184,22 @@ export function HeaderClient({ header, brands }: Props) {
 
           {/* Right: search, account, cart */}
           <div className="flex items-center justify-end gap-1 sm:gap-2">
-            <Link
-              href="/search"
-              aria-label="Search"
+            <button
+              type="button"
+              aria-label={searchOpen ? 'Close search' : 'Search'}
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setOpenId(null)
+                setSearchOpen((v) => !v)
+              }}
               className="relative p-2 transition-opacity hover:opacity-60"
             >
-              <Search className="size-5" strokeWidth={1.5} />
-            </Link>
+              {searchOpen ? (
+                <X className="size-5" strokeWidth={1.5} />
+              ) : (
+                <Search className="size-5" strokeWidth={1.5} />
+              )}
+            </button>
             <Link
               href={user ? '/account' : '/login'}
               aria-label={user ? 'My account' : 'Log in'}
@@ -180,6 +216,7 @@ export function HeaderClient({ header, brands }: Props) {
         {openItem && (
           <MegaPanel item={openItem} brands={brands} onNavigate={() => setOpenId(null)} />
         )}
+        {searchOpen && <SearchPanel brands={brands} onClose={() => setSearchOpen(false)} />}
       </div>
     </>
   )

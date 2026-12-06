@@ -1,13 +1,12 @@
-import { defaultCategoryContent } from '@/lib/constants'
-import { Search } from '@/components/Search'
-import React, { Suspense } from 'react'
-import configPromise from '@payload-config'
-import { draftMode } from 'next/headers'
-import { getPayload } from 'payload'
-import { RichText } from '@/components/RichText'
 import { Media } from '@/components/Media'
 import { PatternBackground } from '@/components/PatternBackground'
+import { RichText } from '@/components/RichText'
+import { defaultCategoryContent } from '@/lib/constants'
+import configPromise from '@payload-config'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
+import { getPayload } from 'payload'
+import React, { Suspense } from 'react'
 
 const queryCategoryBySlug = async ({ slug }: { slug: string }) => {
   const { isEnabled: draft } = await draftMode()
@@ -52,13 +51,13 @@ export default async function ShopLayout({
 
   return (
     <Suspense fallback={null}>
-      <div className="flex flex-col my-16 pb-4">
-        <div className="container mb-4">
+      <div className="flex flex-col mb-16 pb-4">
+        {/* <div className="container mb-4">
           <Search />
-        </div>
+        </div> */}
 
         {/* Category Hero Section */}
-        <div className="relative flex items-center justify-center text-white" data-theme="dark">
+        <div className="relative flex items-center justify-center text-white" data-theme="dark border-b">
           <div className="container mb-8 z-10 relative flex items-center justify-center">
             <div className="flex flex-col items-center gap-4 max-w-146 md:text-center">
               <h1 className="payload-richtext text-[36px] md:text-6xl mx-auto prose md:prose-md dark:prose-invert font-bitcount-grid bold">
@@ -75,7 +74,7 @@ export default async function ShopLayout({
           </div>
 
           {/* Category Hero Image */}
-          <div className="min-h-[80vh] select-none">
+          <div className="min-h-[50vh] select-none">
             <div className="absolute inset-0 bg-black opacity-50 h-full w-full"></div>
             {typeof heroImage === 'string' ? (
               <PatternBackground
