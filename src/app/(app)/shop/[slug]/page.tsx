@@ -75,8 +75,15 @@ async function page({ searchParams, params }: Props) {
   ]
 
   if (searchValue) {
+    const q = (Array.isArray(searchValue) ? searchValue[0] : (searchValue ?? '')).trim()
+    const squashed = q.toLowerCase().replace(/[^a-z0-9]/g, '')
     whereConditions.push({
-      or: [{ title: { like: searchValue } }, { description: { like: searchValue } }],
+      or: [
+        { searchKeywords: { like: q } },
+        { searchKeywords: { like: squashed } },
+        { title: { like: q } },
+        { title: { like: squashed } },
+      ],
     })
   }
 

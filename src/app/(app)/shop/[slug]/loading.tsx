@@ -27,9 +27,9 @@ export default function Loading() {
       </div>
 
       <div className="min-h-screen w-full">
-        <Grid className="grid-cols-2 gap-0! border-l border-foreground lg:grid-cols-3">
+        <Grid className="grid-cols-2 gap-0! border-l border-border lg:grid-cols-3">
           {Array.from({ length: 12 }, (_, index) => (
-            <div className="flex flex-col border-r border-b border-foreground" key={index}>
+            <div className="flex flex-col border-r border-b border-border" key={index}>
               <div className={`aspect-3/4 w-full ${skeleton}`} />
               <div className="flex items-center justify-between gap-4 px-3 py-3 md:px-6">
                 <div className="min-w-0 flex-1 space-y-2">
@@ -38,8 +38,8 @@ export default function Loading() {
                 </div>
                 <div className={`h-4 w-16 shrink-0 rounded-sm ${skeleton}`} />
               </div>
-              <div className="grid h-11 grid-cols-2 border-t border-foreground md:hidden">
-                <div className={`border-r border-foreground ${skeleton}`} />
+              <div className="grid h-11 grid-cols-2 border-t border-border md:hidden">
+                <div className={`border-r border-border ${skeleton}`} />
                 <div className={skeleton} />
               </div>
             </div>

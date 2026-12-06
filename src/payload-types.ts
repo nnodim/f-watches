@@ -425,6 +425,7 @@ export interface Product {
   brand: string | Category;
   watchCollection?: (string | null) | WatchCollection;
   watchModel?: (string | null) | WatchModel;
+  searchKeywords?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -2906,6 +2907,7 @@ export interface ProductsSelect<T extends boolean = true> {
   brand?: T;
   watchCollection?: T;
   watchModel?: T;
+  searchKeywords?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
