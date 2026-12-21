@@ -7,7 +7,12 @@ const variants = (s: string) => {
   return [t, t.replace(/[-_]/g, ' '), t.replace(/[^a-z0-9]/g, '')]
 }
 
-export const buildSearchKeywords: CollectionBeforeChangeHook = async ({ data, req }) => {
+export const buildSearchKeywords: CollectionBeforeChangeHook = async ({
+  data,
+  originalDoc,
+  req,
+}) => {
+  const src = { ...originalDoc, ...data }
   const get = async (collection: any, v: any) =>
     v
       ? (
@@ -22,13 +27,13 @@ export const buildSearchKeywords: CollectionBeforeChangeHook = async ({ data, re
       : undefined
 
   const parts = [
-    data.title,
-    data.model,
-    await get('categories', data.brand),
-    await get('watchCollections', data.watchCollection),
-    await get('watchModels', data.watchModel),
+    src.title,
+    src.model,
+    await get('categories', src.brand),
+    await get('watchCollections', src.watchCollection),
+    await get('watchModels', src.watchModel),
   ].filter(Boolean) as string[]
 
-  data.searchKeywords = Array.from(new Set(variants(parts.join(' ')))).join(' ')
-  return data
+  src.searchKeywords = Array.from(new Set(variants(parts.join(' ')))).join(' ')
+  return src
 }

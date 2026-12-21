@@ -2,7 +2,7 @@
 
 import { gsap, motionOK, useGSAP } from '@/lib/gsap'
 import { cn } from '@/utilities/cn'
-import { Search as SearchIcon } from 'lucide-react'
+import { Loader2, Search as SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useRef, useState } from 'react'
@@ -104,8 +104,8 @@ export function SearchPanel({ brands, onClose }: Props) {
         })
         setData(await res.json())
         setLoading(false)
-      } catch {
-        /* aborted */
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') setLoading(false)
       }
     }, 200)
     return () => {
@@ -144,10 +144,17 @@ export function SearchPanel({ brands, onClose }: Props) {
     >
       <div className="container py-8">
         <form onSubmit={submit} className="relative mx-auto max-w-3xl">
-          <SearchIcon
-            className="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 opacity-50"
-            strokeWidth={1.5}
-          />
+          {loading ? (
+            <Loader2
+              className="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 animate-spin opacity-50"
+              strokeWidth={1.5}
+            />
+          ) : (
+            <SearchIcon
+              className="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 opacity-50"
+              strokeWidth={1.5}
+            />
+          )}
           <input
             ref={inputRef}
             value={value}
