@@ -8,6 +8,7 @@ import { Providers } from '@/providers'
 import { MotionProvider } from '@/providers/Motion'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import { EB_Garamond, Instrument_Sans, Montserrat, Roboto } from 'next/font/google'
@@ -99,6 +100,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <main className="font-instrument-sans">
               <MotionProvider>{children}</MotionProvider>
               <Analytics />
+              <SpeedInsights />
             </main>
           </FooterReveal>
         </Providers>
